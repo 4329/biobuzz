@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmode;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
@@ -52,18 +53,21 @@ public abstract class Teleop extends CommandOpMode {
         autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem);
         MecanumDriveCommand mecanumDriveCommand = new MecanumDriveCommand(
                 mecanumDriveSubsystem,
+                imuSubsystem,
                 () -> driver.getLeftX(),
                 () -> driver.getLeftY(),
                 () -> driver.getRightX(),
                 () -> driver.getButton(GamepadKeys.Button.LEFT_BUMPER),
                 () -> driver.getButton(GamepadKeys.Button.A),
+                () -> driver.getButton(GamepadKeys.Button.START),
+                () -> driver.getButton(GamepadKeys.Button.BACK),
                 telemetry
         );
         driver.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whileHeld(new MecanumDpadCommand(mecanumDriveSubsystem, () -> driver.getButton(GamepadKeys.Button.B), 1, 0, telemetry));
         driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whileHeld(new MecanumDpadCommand(mecanumDriveSubsystem, () -> driver.getButton(GamepadKeys.Button.B), 0, -1, telemetry));
         driver.getGamepadButton(GamepadKeys.Button.DPAD_UP).whileHeld(new MecanumDpadCommand(mecanumDriveSubsystem, () -> driver.getButton(GamepadKeys.Button.B), 0, 1, telemetry));
         driver.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whileHeld(new MecanumDpadCommand(mecanumDriveSubsystem, () -> driver.getButton(GamepadKeys.Button.B), -1, 0, telemetry));
-
+        driver.getGamepadButton(GamepadKeys.Button.B).whenPressed(new InstantCommand(() -> imuSubsystem.reset()));
         mecanumDriveSubsystem.setDefaultCommand(mecanumDriveCommand);
         operator.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileHeld(new IntakeCommand(intakeSubsystem));
         operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileHeld(new OuttakeCommand(intakeSubsystem));
