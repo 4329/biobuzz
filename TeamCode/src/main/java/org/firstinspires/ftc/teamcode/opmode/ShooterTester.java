@@ -8,6 +8,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.teamcode.command.ShooterCommand;
+import org.firstinspires.ftc.teamcode.subsystem.OdometrySubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.TelemetryUpdateSubsystem;
 import org.firstinspires.ftc.teamcode.util.CommandLogger;
@@ -26,18 +27,19 @@ public class ShooterTester extends CommandOpMode {
 
   @Override
   public void initialize() {
+    telemetry = new MultipleTelemetry(telemetry, new TelemetryLogger(), FtcDashboard.getInstance().getTelemetry());
     PsiKitAutoLogSettings.enabledByDefault = true;
+    OdometrySubsystem odometrySubsystem = new OdometrySubsystem(hardwareMap, telemetry);
     psiKitSession.start(this, 5000);
     CommandLogger.init();
 
-    telemetry = new MultipleTelemetry(telemetry, new TelemetryLogger(), FtcDashboard.getInstance().getTelemetry());
     shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
     telemetryUpdateSubsystem = new TelemetryUpdateSubsystem(telemetry);
 
     operator = new GamepadEx(gamepad2);
     operator.getGamepadButton(GamepadKeys.Button.A).whileHeld(new ShooterCommand(shooterSubsystem));
 
-    register(telemetryUpdateSubsystem, shooterSubsystem);
+    register(telemetryUpdateSubsystem, shooterSubsystem, odometrySubsystem);
   }
 
   @Override

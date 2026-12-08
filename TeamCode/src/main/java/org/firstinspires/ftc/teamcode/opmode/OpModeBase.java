@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.CommandLogger;
 import org.firstinspires.ftc.teamcode.util.TelemetryLogger;
 import org.psilynx.psikit.core.Logger;
+import org.psilynx.psikit.ftc.FtcLogTuning;
 import org.psilynx.psikit.ftc.FtcLoggingSession;
 import org.psilynx.psikit.ftc.autolog.PsiKitAutoLogSettings;
 
@@ -19,6 +20,7 @@ public abstract class OpModeBase extends CommandOpMode {
   @Override
   public void initialize() {
     PsiKitAutoLogSettings.enabledByDefault = true;
+    FtcLogTuning.bulkOnlyLogging = true;
     logginSession.start(this, 5000);
     CommandLogger.init();
 
