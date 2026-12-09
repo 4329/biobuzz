@@ -9,6 +9,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.teamcode.command.AutoCommandFactory;
 import org.firstinspires.ftc.teamcode.command.IntakeCommand;
+import org.firstinspires.ftc.teamcode.command.LineUpCommand;
 import org.firstinspires.ftc.teamcode.command.MecanumDpadCommand;
 import org.firstinspires.ftc.teamcode.command.MecanumDriveCommand;
 import org.firstinspires.ftc.teamcode.command.OuttakeCommand;
@@ -16,6 +17,7 @@ import org.firstinspires.ftc.teamcode.command.RampDoorCloseCommand;
 import org.firstinspires.ftc.teamcode.command.RampDoorOpenCommand;
 import org.firstinspires.ftc.teamcode.subsystem.ImuSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.subsystem.LimelightSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.RampDoorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.ShooterSubsystem;
@@ -25,7 +27,7 @@ import org.firstinspires.ftc.teamcode.util.Alliance;
 
 public abstract class Teleop extends CommandOpMode {
     // FtcDashboard dashboard = FtcDashboard.getInstance();
-
+    private LimelightSubsystem lls;
     private GamepadEx driver, operator;
     private TelemetryUpdateSubsystem telemetryUpdateSubsystem;
     private ImuSubsystem imuSubsystem;
@@ -47,7 +49,7 @@ public abstract class Teleop extends CommandOpMode {
         imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
         voltageSubsystem = new VoltageSubsystem(hardwareMap);
         intakeSubsystem = new IntakeSubsystem(hardwareMap);
-
+        lls = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
         rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
         shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
         autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem);
@@ -68,6 +70,7 @@ public abstract class Teleop extends CommandOpMode {
         driver.getGamepadButton(GamepadKeys.Button.DPAD_UP).whileHeld(new MecanumDpadCommand(mecanumDriveSubsystem, () -> driver.getButton(GamepadKeys.Button.B), 0, 1, telemetry));
         driver.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whileHeld(new MecanumDpadCommand(mecanumDriveSubsystem, () -> driver.getButton(GamepadKeys.Button.B), -1, 0, telemetry));
         driver.getGamepadButton(GamepadKeys.Button.B).whenPressed(new InstantCommand(() -> imuSubsystem.reset()));
+        driver.getGamepadButton(GamepadKeys.Button.Y).whenPressed(new LineUpCommand(lls, mecanumDriveSubsystem));
         mecanumDriveSubsystem.setDefaultCommand(mecanumDriveCommand);
         operator.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileHeld(new IntakeCommand(intakeSubsystem));
         operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileHeld(new OuttakeCommand(intakeSubsystem));
