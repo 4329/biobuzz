@@ -30,6 +30,7 @@ public class ShooterTester extends CommandOpMode {
     telemetry = new MultipleTelemetry(telemetry, new TelemetryLogger(), FtcDashboard.getInstance().getTelemetry());
     PsiKitAutoLogSettings.enabledByDefault = true;
     OdometrySubsystem odometrySubsystem = new OdometrySubsystem(hardwareMap, telemetry);
+    odometrySubsystem.setPose(54.6, 9.1, 180);
     psiKitSession.start(this, 5000);
     CommandLogger.init();
 

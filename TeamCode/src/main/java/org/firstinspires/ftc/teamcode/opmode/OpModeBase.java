@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 
+import org.firstinspires.ftc.teamcode.subsystem.OdometrySubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.TelemetryUpdateSubsystem;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.CommandLogger;
@@ -15,19 +16,23 @@ import org.psilynx.psikit.ftc.autolog.PsiKitAutoLogSettings;
 
 public abstract class OpModeBase extends CommandOpMode {
   TelemetryUpdateSubsystem telemetryUpdateSubsystem;
+  OdometrySubsystem odometrySubsystem;
   private final FtcLoggingSession logginSession = new FtcLoggingSession();
 
   @Override
   public void initialize() {
+    telemetry = new MultipleTelemetry(telemetry, new TelemetryLogger(), FtcDashboard.getInstance().getTelemetry());
+    odometrySubsystem = new OdometrySubsystem(hardwareMap, telemetry);
+    double[] startingPose = getStartingPose();
+    odometrySubsystem.setPose(startingPose[0], startingPose[1], startingPose[2]);
     PsiKitAutoLogSettings.enabledByDefault = true;
     FtcLogTuning.bulkOnlyLogging = true;
     logginSession.start(this, 5000);
     CommandLogger.init();
 
-    telemetry = new MultipleTelemetry(telemetry, new TelemetryLogger(), FtcDashboard.getInstance().getTelemetry());
     telemetryUpdateSubsystem = new TelemetryUpdateSubsystem(telemetry);
 
-    register(telemetryUpdateSubsystem);
+    register(telemetryUpdateSubsystem, odometrySubsystem);
 
     setupOpMode();
   }
@@ -64,4 +69,8 @@ public abstract class OpModeBase extends CommandOpMode {
   public abstract void setupOpMode();
 
   public abstract Alliance getAlliance();
+
+  public double[] getStartingPose() {
+    return new double[]{0, 0, 0};
+  }
 }

@@ -50,6 +50,10 @@ public class OdometrySubsystem extends SubsystemBase {
     telemetry.addLine(String.format("OTOS Firmware Version: v%d.%d", fwVersion.major, fwVersion.minor));
   }
 
+  public void setPose(double x, double y, double h) {
+    otos.setPosition(new SparkFunOTOS.Pose2D(x, y, h));
+  }
+
   @Override
   public void periodic() {
     super.periodic();
