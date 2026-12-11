@@ -48,11 +48,11 @@ public abstract class Teleop extends CommandOpMode {
         telemetryUpdateSubsystem = new TelemetryUpdateSubsystem(telemetry);
         imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
         voltageSubsystem = new VoltageSubsystem(hardwareMap);
-        intakeSubsystem = new IntakeSubsystem(hardwareMap);
+        //       intakeSubsystem = new IntakeSubsystem(hardwareMap);
         lls = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
-        rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
-        shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
-        autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem);
+        //      rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
+        //       shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
+        autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, lls);
         MecanumDriveCommand mecanumDriveCommand = new MecanumDriveCommand(
                 mecanumDriveSubsystem,
                 imuSubsystem,
@@ -77,7 +77,7 @@ public abstract class Teleop extends CommandOpMode {
         operator.getGamepadButton(GamepadKeys.Button.A).whenPressed(new RampDoorOpenCommand(rampDoorSubsystem, telemetry));
         operator.getGamepadButton(GamepadKeys.Button.B).whenPressed(new RampDoorCloseCommand(rampDoorSubsystem, telemetry));
         operator.getGamepadButton(GamepadKeys.Button.Y).whileHeld(autoCommandFactory.shootPollen());
-        register(telemetryUpdateSubsystem, voltageSubsystem, rampDoorSubsystem, shooterSubsystem);
+        register(telemetryUpdateSubsystem, voltageSubsystem);
     }
 
     public abstract Alliance getAlliance();

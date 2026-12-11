@@ -17,7 +17,7 @@ public class LineUpCommand extends CommandBase {
         this.lls = lls;
         this.driving = driving;
         addRequirements(lls, driving);
-        dip = new FrcPidController(0.025, 0, 0.00125);
+        dip = new FrcPidController(0.0025, 0, 0.00125);
     }
 
     @Override
@@ -45,6 +45,7 @@ public class LineUpCommand extends CommandBase {
 
     @Override
     public boolean isFinished() {
-        return dip.atSetpoint();
+        return dip.atSetpoint() || !lls.isTv();
+
     }
 }

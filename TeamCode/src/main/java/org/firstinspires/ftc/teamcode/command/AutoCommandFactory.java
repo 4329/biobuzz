@@ -8,6 +8,7 @@ import com.seattlesolvers.solverslib.command.WaitCommand;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystem.ImuSubsystem;
+import org.firstinspires.ftc.teamcode.subsystem.LimelightSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.RampDoorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.ShooterSubsystem;
@@ -23,10 +24,11 @@ public class AutoCommandFactory {
     private final VoltageSubsystem voltageSubsystem;
     private final ShooterSubsystem shooterSubsystem;
     private final RampDoorSubsystem rampDoorSubsystem;
+    private final LimelightSubsystem limeLightSubsystem;
     public static int P_LOADING_TIME = 500;
     public static int P_SHOOTING_TIME = 300;
 
-    public AutoCommandFactory(MecanumDriveSubsystem mecanumDriveSubsystem, ImuSubsystem imuSubsystem, Telemetry telemetry, Alliance alliance, VoltageSubsystem voltageSubsystem, ShooterSubsystem shooterSubsystem, RampDoorSubsystem rampDoorSubsystem) {
+    public AutoCommandFactory(MecanumDriveSubsystem mecanumDriveSubsystem, ImuSubsystem imuSubsystem, Telemetry telemetry, Alliance alliance, VoltageSubsystem voltageSubsystem, ShooterSubsystem shooterSubsystem, RampDoorSubsystem rampDoorSubsystem, LimelightSubsystem limeLightSubsystem) {
         this.mecanumDriveSubsystem = mecanumDriveSubsystem;
         this.imuSubsystem = imuSubsystem;
         this.telemetry = telemetry;
@@ -34,6 +36,7 @@ public class AutoCommandFactory {
         this.voltageSubsystem = voltageSubsystem;
         this.shooterSubsystem = shooterSubsystem;
         this.rampDoorSubsystem = rampDoorSubsystem;
+        this.limeLightSubsystem = limeLightSubsystem;
     }
 
     public Command exampleCommand() {
@@ -86,7 +89,7 @@ public class AutoCommandFactory {
 
     public Command shootPollen() {
         return new ParallelDeadlineGroup(
-                new SequentialCommandGroup(//all under until perenthises are with this <-//
+                new SequentialCommandGroup(//all under until parenthses are with this <-//
                         new RampDoorOpenCommand(rampDoorSubsystem, telemetry),
                         new WaitCommand(P_LOADING_TIME),
                         new RampDoorCloseCommand(rampDoorSubsystem, telemetry),
@@ -104,7 +107,9 @@ public class AutoCommandFactory {
                         new RampDoorCloseCommand(rampDoorSubsystem, telemetry),
                         new WaitCommand(P_SHOOTING_TIME)
                 ),
-                new ShooterCommand(shooterSubsystem));
+                new ShooterCommand(shooterSubsystem),
+                new LineUpCommand(limeLightSubsystem, mecanumDriveSubsystem));
+
     }
 
     public Command shootNPark() {
@@ -114,6 +119,19 @@ public class AutoCommandFactory {
                 rFastMove(83, 0),
                 forward(9, 0)
         );
+    }
+
+    public Command Waitthenfire() {
+        return new SequentialCommandGroup(
+                new WaitForTargetCommand(limeLightSubsystem).withTimeout(25000),
+                // shootPollen(),
+                lFastMove(12, 0),
+                forward(48, 0)
+
+
+        );
+
+
     }
 }
 
