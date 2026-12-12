@@ -1,10 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.Command;
-import com.seattlesolvers.solverslib.command.CommandOpMode;
 
 import org.firstinspires.ftc.teamcode.command.AutoCommandFactory;
 import org.firstinspires.ftc.teamcode.subsystem.ImuSubsystem;
@@ -13,44 +10,45 @@ import org.firstinspires.ftc.teamcode.subsystem.LimelightSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.RampDoorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.ShooterSubsystem;
-import org.firstinspires.ftc.teamcode.subsystem.TelemetryUpdateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.VoltageSubsystem;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 
 @Autonomous(name = "ShootNParkAuto")
-public class ShootNParkAuto extends CommandOpMode {
+public class ShootNParkAuto extends OpModeBase {
 
+  private MecanumDriveSubsystem mecanumDriveSubsystem;
+  private ImuSubsystem imuSubsystem;
+  private AutoCommandFactory autoCommandFactory;
+  private VoltageSubsystem voltageSubsystem;
+  private IntakeSubsystem intakeSubsystem;
+  private RampDoorSubsystem rampDoorSubsystem;
+  private ShooterSubsystem shooterSubsystem;
+  private LimelightSubsystem limeLightSubsystem;
 
-    private MecanumDriveSubsystem mecanumDriveSubsystem;
-    private TelemetryUpdateSubsystem telemetryUpdateSubsystem;
-    private ImuSubsystem imuSubsystem;
-    private AutoCommandFactory autoCommandFactory;
-    private VoltageSubsystem voltageSubsystem;
-    private IntakeSubsystem intakeSubsystem;
-    private RampDoorSubsystem rampDoorSubsystem;
-    private ShooterSubsystem shooterSubsystem;
-    private LimelightSubsystem limeLightSubsystem;
+  @Override
+  public void setupOpMode() {
+    mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap);
+    imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
+    voltageSubsystem = new VoltageSubsystem(hardwareMap);
+    intakeSubsystem = new IntakeSubsystem(hardwareMap);
+    limeLightSubsystem = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
+    rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
+    shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
+    autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, limeLightSubsystem);
+    register(voltageSubsystem/*, rampDoorSubsystem, shooterSubsystem*/);
+    Command Bob = autoCommandFactory.shootNPark();
+    schedule(Bob);
+  }
 
-    @Override
-    public void initialize() {
-        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        //LoggingUtil.enableCommandLogging();
-        mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap);
-        telemetryUpdateSubsystem = new TelemetryUpdateSubsystem(telemetry);
-        imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
-        voltageSubsystem = new VoltageSubsystem(hardwareMap);
-        intakeSubsystem = new IntakeSubsystem(hardwareMap);
-        limeLightSubsystem = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
-        rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
-        shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
-        autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, limeLightSubsystem);
-        register(telemetryUpdateSubsystem, voltageSubsystem/*rampDoorSubsystem*/);
-        Command Bob = autoCommandFactory.shootNPark();
-        schedule(Bob);
-    }
+  @Override
+  public double[] getStartingPose() {
+    return new double[]{55.4, 7.6, 180};
+    // blue: 80.7, 132.5, 0
+  }
 
-    public Alliance getAlliance() {
-        return Alliance.RED;
-    }
+  // TODO - split to RED and BLUE
+  public Alliance getAlliance() {
+    return Alliance.RED;
+  }
 }
