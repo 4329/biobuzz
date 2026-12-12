@@ -18,6 +18,7 @@ import org.psilynx.psikit.ftc.autolog.PsiKitNoAutoLog;
 public class OdometrySubsystem extends SubsystemBase {
   private SparkFunOTOS otos = null;
   private final Telemetry telemetry;
+  private SparkFunOTOS.Pose2D rawPose;
 
   public OdometrySubsystem(HardwareMap hardwareMap, Telemetry telemetry) {
     this.otos = hardwareMap.get(SparkFunOTOS.class, "otos");
@@ -57,7 +58,7 @@ public class OdometrySubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     super.periodic();
-    SparkFunOTOS.Pose2D rawPose = otos.getPosition();
+    rawPose = otos.getPosition();
     if (rawPose != null) {
       Log.i("otos POS: ", rawPose.toString());
       telemetry.addData("pose/x", rawPose.x);
@@ -73,5 +74,9 @@ public class OdometrySubsystem extends SubsystemBase {
     } else {
       telemetry.addData("pose", "aint none");
     }
+  }
+
+  public SparkFunOTOS.Pose2D getPose() {
+    return rawPose;
   }
 }

@@ -41,6 +41,12 @@ public class ShootNParkAuto extends OpModeBase {
     schedule(Bob);
   }
 
+  @Override
+  public double[] getStartingPose() {
+    return new double[]{55.4, 7.6, 180};
+    // blue: 80.7, 132.5, 0
+  }
+
   // TODO - split to RED and BLUE
   public Alliance getAlliance() {
     return Alliance.RED;

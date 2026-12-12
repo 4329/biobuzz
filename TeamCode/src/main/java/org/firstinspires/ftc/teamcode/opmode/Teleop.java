@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
+import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -68,5 +69,15 @@ public abstract class Teleop extends OpModeBase {
     operator.getGamepadButton(GamepadKeys.Button.Y).whileHeld(autoCommandFactory.shootPollen());
     register(voltageSubsystem);
     //  register(voltageSubsystem, shooterSubsystem, rampDoorSubsystem);
+  }
+
+  @Override
+  public double[] getStartingPose() {
+    SparkFunOTOS.Pose2D pose = odometrySubsystem.getPose();
+    if (pose != null) {
+      return new double[]{pose.x, pose.y, pose.h};
+    } else {
+      return new double[]{0, 0, 0};
+    }
   }
 }

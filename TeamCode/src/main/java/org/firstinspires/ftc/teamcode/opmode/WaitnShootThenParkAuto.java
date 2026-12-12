@@ -40,6 +40,12 @@ public class WaitnShootThenParkAuto extends OpModeBase {
     schedule(Bob);
   }
 
+  @Override
+  public double[] getStartingPose() {
+    // blue - return new double[]{82.7, 8, 0};
+    return new double[]{58.4, 133, 180};
+  }
+
   // TODO split into RED and BLUE op modes
   public Alliance getAlliance() {
     return Alliance.RED;
