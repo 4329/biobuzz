@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.Command;
 
 import org.firstinspires.ftc.teamcode.command.AutoCommandFactory;
@@ -11,44 +10,39 @@ import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.RampDoorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.VoltageSubsystem;
-import org.firstinspires.ftc.teamcode.util.Alliance;
 
 
-@Autonomous(name = "ShootNParkAuto")
-public class ShootNParkAuto extends OpModeBase {
+public abstract class ShootNParkAuto extends OpModeBase {
 
-  private MecanumDriveSubsystem mecanumDriveSubsystem;
-  private ImuSubsystem imuSubsystem;
-  private AutoCommandFactory autoCommandFactory;
-  private VoltageSubsystem voltageSubsystem;
-  private IntakeSubsystem intakeSubsystem;
-  private RampDoorSubsystem rampDoorSubsystem;
-  private ShooterSubsystem shooterSubsystem;
-  private LimelightSubsystem limeLightSubsystem;
+    private MecanumDriveSubsystem mecanumDriveSubsystem;
+    private ImuSubsystem imuSubsystem;
+    private AutoCommandFactory autoCommandFactory;
+    private VoltageSubsystem voltageSubsystem;
+    private IntakeSubsystem intakeSubsystem;
+    private RampDoorSubsystem rampDoorSubsystem;
+    private ShooterSubsystem shooterSubsystem;
+    private LimelightSubsystem limeLightSubsystem;
 
-  @Override
-  public void setupOpMode() {
-    mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap);
-    imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
-    voltageSubsystem = new VoltageSubsystem(hardwareMap);
-    intakeSubsystem = new IntakeSubsystem(hardwareMap);
-    limeLightSubsystem = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
-    rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
-    shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
-    autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, limeLightSubsystem);
-    register(voltageSubsystem/*, rampDoorSubsystem, shooterSubsystem*/);
-    Command Bob = autoCommandFactory.shootNPark();
-    schedule(Bob);
-  }
+    @Override
+    public void setupOpMode() {
+        mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap);
+        imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
+        voltageSubsystem = new VoltageSubsystem(hardwareMap);
+        intakeSubsystem = new IntakeSubsystem(hardwareMap);
+        limeLightSubsystem = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
+        rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
+        shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
+        autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, limeLightSubsystem);
+        register(voltageSubsystem/*, rampDoorSubsystem, shooterSubsystem*/);
+        Command Bob = autoCommandFactory.shootNPark();
+        schedule(Bob);
+    }
 
-  @Override
-  public double[] getStartingPose() {
-    return new double[]{55.4, 7.6, 180};
-    // blue: 80.7, 132.5, 0
-  }
+    @Override
+    public double[] getStartingPose() {
+        return new double[]{55.4, 7.6, 180};
+        // blue: 80.7, 132.5, 0
+    }
 
-  // TODO - split to RED and BLUE
-  public Alliance getAlliance() {
-    return Alliance.RED;
-  }
+
 }
