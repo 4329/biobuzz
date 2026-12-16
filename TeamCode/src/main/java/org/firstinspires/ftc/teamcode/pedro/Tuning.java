@@ -4,11 +4,17 @@ import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.Tuner;
 
 import org.firstinspires.ftc.teamcode.pedro.procedures.MecanumTuner;
+import org.firstinspires.ftc.teamcode.pedro.procedures.OTOSTuner;
 
 public class Tuning {
-  // Tuners go here
-  @Tuner
-  public static Procedure mecanumTune() {
-    return new MecanumTuner();
-  }
+    // Tuners go here
+    @Tuner
+    public static Procedure mecanumTune() {
+        return new MecanumTuner();
+    }
+
+    @Tuner
+    public static Procedure otos() {
+        return new OTOSTuner();
+    }
 }
