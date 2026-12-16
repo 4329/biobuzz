@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.command;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.ConditionalCommand;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelDeadlineGroup;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
@@ -14,6 +16,8 @@ import org.firstinspires.ftc.teamcode.subsystem.RampDoorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.VoltageSubsystem;
 import org.firstinspires.ftc.teamcode.util.Alliance;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Config
 public class AutoCommandFactory {
@@ -122,12 +126,12 @@ public class AutoCommandFactory {
     }
 
     public Command Waitthenfire() {
+        AtomicBoolean boo = new AtomicBoolean();
         return new SequentialCommandGroup(
-                new WaitForTargetCommand(limeLightSubsystem).withTimeout(25000),
-                // shootPollen(),
+                new WaitForTargetCommand(limeLightSubsystem, boo::set).withTimeout(25000),
+                new ConditionalCommand(new InstantCommand(), shootPollen(), boo::get),
                 lFastMove(12, 0),
                 forward(48, 0)
-
 
         );
 
