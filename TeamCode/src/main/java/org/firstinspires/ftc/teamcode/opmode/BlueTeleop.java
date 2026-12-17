@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
-@TeleOp(name = "blue teleop")
+@TeleOp(name = "Blue teleop", group = "blue")
 public class BlueTeleop extends Teleop {
   @Override
   public Alliance getAlliance() {
