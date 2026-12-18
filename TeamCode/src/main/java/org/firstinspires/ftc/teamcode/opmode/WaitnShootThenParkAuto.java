@@ -28,12 +28,12 @@ public abstract class WaitnShootThenParkAuto extends OpModeBase {
         mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap);
         imuSubsystem = new ImuSubsystem(hardwareMap, telemetry);
         voltageSubsystem = new VoltageSubsystem(hardwareMap);
-        // intakeSubsystem = new IntakeSubsystem(hardwareMap);
+        intakeSubsystem = new IntakeSubsystem(hardwareMap);
         limeLightSubsystem = new LimelightSubsystem(hardwareMap, telemetry, getAlliance());
-        //rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
-        // shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
+        rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
+        shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
         autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, limeLightSubsystem);
-        register(voltageSubsystem /*, rampDoorSubsystem, shooterSubsystem*/);
+        register(voltageSubsystem, rampDoorSubsystem, shooterSubsystem);
         Command Bob = autoCommandFactory.Waitthenfire();
         schedule(Bob);
     }

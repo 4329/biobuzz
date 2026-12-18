@@ -33,7 +33,7 @@ public abstract class ShootNParkAuto extends OpModeBase {
         rampDoorSubsystem = new RampDoorSubsystem(hardwareMap, telemetry);
         shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry);
         autoCommandFactory = new AutoCommandFactory(mecanumDriveSubsystem, imuSubsystem, telemetry, getAlliance(), voltageSubsystem, shooterSubsystem, rampDoorSubsystem, limeLightSubsystem);
-        register(voltageSubsystem/*, rampDoorSubsystem, shooterSubsystem*/);
+        register(voltageSubsystem, rampDoorSubsystem, shooterSubsystem);
         Command Bob = autoCommandFactory.shootNPark();
         schedule(Bob);
     }

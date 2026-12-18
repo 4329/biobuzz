@@ -41,7 +41,7 @@ import java.util.concurrent.TimeUnit;
 
 /*
  * This OpMode demonstrates use of the REV Robotics Blinkin LED Driver.
- * AUTO mode cycles through all of the patterns.
+ * AUTO mode cycles through all the patterns.
  * MANUAL mode allows the user to manually change patterns using the
  * left and right bumpers of a gamepad.
  *
@@ -50,7 +50,7 @@ import java.util.concurrent.TimeUnit;
  * Displays the first pattern upon init.
  */
 @Config
-@TeleOp(name = "BlinkinExample")
+@TeleOp(name = "LEDS ARE AWESOME!!!")
 
 public class LedOP extends OpMode {
 
@@ -82,7 +82,7 @@ public class LedOP extends OpMode {
     public void init() {
         displayKind = DisplayKind.AUTO;
 
-        blinkinLedDriver = hardwareMap.get(RevBlinkinLedDriver.class, "blinkin");
+        blinkinLedDriver = hardwareMap.get(RevBlinkinLedDriver.class, "Led");
         pattern = RevBlinkinLedDriver.BlinkinPattern.RAINBOW_RAINBOW_PALETTE;
         blinkinLedDriver.setPattern(pattern);
 
@@ -110,7 +110,7 @@ public class LedOP extends OpMode {
      * handleGamepad
      *
      * Responds to a gamepad button press.  Demonstrates rate limiting for
-     * button presses.  If loop() is called every 10ms and and you don't rate
+     * button presses.  If loop() is called every 10ms and you don't rate
      * limit, then any given button press may register as multiple button presses,
      * which in this application is problematic.
      *
