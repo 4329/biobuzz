@@ -2,6 +2,17 @@
 
 adb connect 192.168.43.1:5555
 
+if [ -z "$1" ]
+then
+  out="."
+elif [ -w "$1" -a -d "$1" ]
+then
+  out="$1"
+else
+  echo "$1 isnt writable... bye"
+  exit 1
+fi
+
 dir="/storage/self/primary/FIRST/PsiKit"
 
 logs_on_robot=$(adb shell ls "${dir}")

@@ -64,15 +64,15 @@ public class OdometrySubsystem extends SubsystemBase {
       telemetry.addData("pose/x", rawPose.x);
       telemetry.addData("pose/y", rawPose.y);
       telemetry.addData("pose/heading", rawPose.h);
-      telemetry.addData("pose", "legit");
+      telemetry.addData("pose", "valid");
       Pose2d pose = new Pose2d(
-          DistanceUnit.INCH.toMeters(rawPose.x),
-          DistanceUnit.INCH.toMeters(rawPose.y),
-          new Rotation2d(AngleUnit.DEGREES.toRadians(rawPose.h))
+          DistanceUnit.INCH.toMeters(rawPose.x - 72.0),
+          DistanceUnit.INCH.toMeters(rawPose.y - 72.0),
+          new Rotation2d(AngleUnit.DEGREES.toRadians(rawPose.h) + Math.PI / 2.0)
       );
       Logger.recordOutput("Odometry/RobotPose", pose);
     } else {
-      telemetry.addData("pose", "aint none");
+      telemetry.addData("pose", "invalid");
     }
   }
 
