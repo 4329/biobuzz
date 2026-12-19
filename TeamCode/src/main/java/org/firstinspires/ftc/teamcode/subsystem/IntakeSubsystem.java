@@ -12,11 +12,12 @@ public class IntakeSubsystem extends SubsystemBase {
     private Servo ls;
     private Servo rs;
     public static double INTAKE_SPEED = 1;
+    public static double INTAKE_SPEED_SLOW = .75;
     public static double OUTTAKE_SPEED = -1;
-    public static double UP_POSITION_R = 0.02;
-    public static double DOWN_POSITION_R = 0.25;
-    public static double UP_POSITION_L = 0.05;
-    public static double DOWN_POSITION_L = 0.32;
+    public static double UP_POSITION_R = 0;
+    public static double DOWN_POSITION_R = 0.255;
+    public static double UP_POSITION_L = 0.035;
+    public static double DOWN_POSITION_L = 0.31;
 
     public IntakeSubsystem(HardwareMap hm) {
         this.intakeTheRickrollMotor = hm.get(DcMotorEx.class, "intake");
@@ -48,5 +49,9 @@ public class IntakeSubsystem extends SubsystemBase {
     public void upMiniSaws() {
         ls.setPosition(UP_POSITION_L);
         rs.setPosition(UP_POSITION_R);
+    }
+
+    public void intakeslow() {
+        intakeTheRickrollMotor.setPower(INTAKE_SPEED_SLOW);
     }
 }

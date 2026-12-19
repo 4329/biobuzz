@@ -111,8 +111,8 @@ public class AutoCommandFactory {
                         new RampDoorCloseCommand(rampDoorSubsystem, telemetry),
                         new WaitCommand(P_SHOOTING_TIME)
                 ),
-                new ShooterCommand(shooterSubsystem),
-                new LineUpCommand(limeLightSubsystem, mecanumDriveSubsystem));
+                new ShooterCommand(shooterSubsystem)
+        ).andThen(new RampDoorOpenCommand(rampDoorSubsystem, telemetry));
 
     }
 
@@ -130,8 +130,8 @@ public class AutoCommandFactory {
         return new SequentialCommandGroup(
                 new WaitForTargetCommand(limeLightSubsystem, boo::set).withTimeout(25000),
                 new ConditionalCommand(new InstantCommand(), shootPollen(), boo::get),
-                lFastMove(12, 0),
-                forward(48, 0)
+                rFastMove(12, 0),
+                backUp(48, 0)
 
         );
 

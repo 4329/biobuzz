@@ -9,7 +9,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 @Config
 public class RampDoorSubsystem extends SubsystemBase {
-    public static Double DOOROPEN = .1d;
+    public static Double DOOROPEN = .05d;
     public static Double DOORCLOSED = .35;
     private Servo kingBobvexethe5thsShooterDoor;
     private final Telemetry telemetry;
@@ -17,7 +17,7 @@ public class RampDoorSubsystem extends SubsystemBase {
     public RampDoorSubsystem(HardwareMap hm, Telemetry telemetry) {
         this.kingBobvexethe5thsShooterDoor = hm.get(Servo.class, "sdoor");
         this.telemetry = telemetry;
-        closed();
+        //closed();
     }
 
     public void open() {
