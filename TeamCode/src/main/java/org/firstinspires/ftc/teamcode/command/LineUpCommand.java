@@ -9,6 +9,9 @@ import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.util.FrcPidController;
 
 public class LineUpCommand extends CommandBase {
+    public static double LINE_UP_P = 0.0025;
+    public static double LINE_UP_I = 0;
+    public static double LINE_UP_D = 0.00125;
     private final LimelightSubsystem lls;
     private final MecanumDriveSubsystem driving;
     private FrcPidController dip;
@@ -17,7 +20,7 @@ public class LineUpCommand extends CommandBase {
         this.lls = lls;
         this.driving = driving;
         addRequirements(lls, driving);
-        dip = new FrcPidController(0.0025, 0, 0.00125);
+        dip = new FrcPidController(LINE_UP_P, LINE_UP_I, LINE_UP_D);
     }
 
     @Override
@@ -29,6 +32,7 @@ public class LineUpCommand extends CommandBase {
     @Override
     public void execute() {
         if (lls.isTv()) {
+            dip.setPID(LINE_UP_P, LINE_UP_I, LINE_UP_D);
             double tx = lls.getTx();
             double output = dip.calculate(tx);
             output = Range.clip(output, -.7, .7);
