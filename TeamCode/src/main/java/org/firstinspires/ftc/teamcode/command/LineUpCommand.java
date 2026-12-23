@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.command;
 
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
@@ -8,10 +9,11 @@ import org.firstinspires.ftc.teamcode.subsystem.LimelightSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.util.FrcPidController;
 
+@Config
 public class LineUpCommand extends CommandBase {
-    public static double LINE_UP_P = 0.0025;
+    public static double LINE_UP_P = 0.031;
     public static double LINE_UP_I = 0;
-    public static double LINE_UP_D = 0.00125;
+    public static double LINE_UP_D = 0.0001;
     private final LimelightSubsystem lls;
     private final MecanumDriveSubsystem driving;
     private FrcPidController dip;

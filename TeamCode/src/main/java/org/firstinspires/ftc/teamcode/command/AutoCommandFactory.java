@@ -29,8 +29,8 @@ public class AutoCommandFactory {
     private final ShooterSubsystem shooterSubsystem;
     private final RampDoorSubsystem rampDoorSubsystem;
     private final LimelightSubsystem limeLightSubsystem;
-    public static int P_LOADING_TIME = 500;
-    public static int P_SHOOTING_TIME = 300;
+    public static int P_LOADING_TIME = 0;
+    public static int P_SHOOTING_TIME = 0;
 
     public AutoCommandFactory(MecanumDriveSubsystem mecanumDriveSubsystem, ImuSubsystem imuSubsystem, Telemetry telemetry, Alliance alliance, VoltageSubsystem voltageSubsystem, ShooterSubsystem shooterSubsystem, RampDoorSubsystem rampDoorSubsystem, LimelightSubsystem limeLightSubsystem) {
         this.mecanumDriveSubsystem = mecanumDriveSubsystem;
@@ -111,7 +111,8 @@ public class AutoCommandFactory {
                         new RampDoorCloseCommand(rampDoorSubsystem, telemetry),
                         new WaitCommand(P_SHOOTING_TIME)
                 ),
-                new ShooterCommand(shooterSubsystem)
+                new ShooterCommand(shooterSubsystem),
+                new LineUpCommand(limeLightSubsystem, mecanumDriveSubsystem)
         ).andThen(new RampDoorOpenCommand(rampDoorSubsystem, telemetry));
 
     }
@@ -138,56 +139,4 @@ public class AutoCommandFactory {
 
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
