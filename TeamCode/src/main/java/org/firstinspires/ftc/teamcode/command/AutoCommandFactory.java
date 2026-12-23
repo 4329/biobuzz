@@ -121,17 +121,17 @@ public class AutoCommandFactory {
                 shootPollen(),
                 forward(26, 0),
                 rFastMove(83, 0),
-                forward(9, 0)
+                forward(5, 0)
         );
     }
 
     public Command Waitthenfire() {
         AtomicBoolean boo = new AtomicBoolean();
         return new SequentialCommandGroup(
-                new WaitForTargetCommand(limeLightSubsystem, boo::set).withTimeout(25000),
+                new WaitForTargetCommand(limeLightSubsystem, boo::set),
                 new ConditionalCommand(new InstantCommand(), shootPollen(), boo::get),
-                rFastMove(12, 0),
-                backUp(48, 0)
+                rFastMove(8, 0),
+                backUp(40, 0)
 
         );
 
